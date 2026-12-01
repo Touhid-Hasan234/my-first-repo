@@ -1,8 +1,47 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
+﻿@{ ViewData["Title"] = "Dashboard"; }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h3 class="fw-bold mb-4"><i class="bi bi-speedometer2 me-2"></i>Management Dashboard</h3>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-primary text-white">
+            <div class="card-body">
+                <h6>Total Companies</h6>
+                <h2 class="fw-bold mb-0">@ViewBag.TotalCompanies</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-success text-white">
+            <div class="card-body">
+                <h6>Total Users</h6>
+                <h2 class="fw-bold mb-0">@ViewBag.TotalUsers</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-warning text-dark">
+            <div class="card-body">
+                <h6>Active Users</h6>
+                <h2 class="fw-bold mb-0">@ViewBag.ActiveUsers</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-dark text-white">
+            <div class="card-body">
+                <h6>System Roles</h6>
+                <h2 class="fw-bold mb-0">@ViewBag.TotalRoles</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mt-4">
+    <div class="card-body">
+        <h5 class="fw-bold mb-3">Quick Actions</h5>
+        <a asp-controller="Company" asp-action="Index" class="btn btn-outline-primary me-2"><i class="bi bi-building me-1"></i>Manage Companies</a>
+        <a asp-controller="Role" asp-action="Index" class="btn btn-outline-dark me-2"><i class="bi bi-person-badge me-1"></i>Manage Roles</a>
+        <a asp-controller="User" asp-action="Index" class="btn btn-outline-success"><i class="bi bi-people me-1"></i>Manage Users</a>
+    </div>
 </div>

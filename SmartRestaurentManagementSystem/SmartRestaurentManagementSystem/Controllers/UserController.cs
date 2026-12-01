@@ -94,7 +94,7 @@ public class UserController : Controller
         user.UserName = model.Email;
         user.CompanyId = model.CompanyId;
         user.IsActive = model.IsActive;
-
+       
         var result = await _userManager.UpdateAsync(user);
         if (result.Succeeded)
         {

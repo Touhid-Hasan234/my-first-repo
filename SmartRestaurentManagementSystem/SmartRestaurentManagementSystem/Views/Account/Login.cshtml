@@ -3,22 +3,25 @@
 
 <div class="row justify-content-center mt-5">
     <div class="col-md-4">
-        <div class="card shadow border-0">
+        <div class="card shadow-lg border-0 warm-card">
             <div class="card-body p-4">
-                <h4 class="text-center fw-bold mb-3">System Login</h4>
-                <div class="alert alert-info py-2 small">
+                <div class="text-center mb-3">
+                    <h4 class="fw-bold text-danger mb-1">Smart Restaurant</h4>
+                    <p class="text-muted small">Sign in to manage your restaurant</p>
+                </div>
+                <div class="alert py-2 small" style="background-color: #fff7ed; border: 1px solid #fed7aa; color: #9a3412;">
                     <strong>Demo Admin:</strong> admin@restaurant.com<br />
                     <strong>Password:</strong> Admin@123
                 </div>
                 <form asp-action="Login" method="post">
                     <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
                     <div class="mb-3">
-                        <label asp-for="Email" class="form-label"></label>
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
                         <input asp-for="Email" class="form-control" placeholder="admin@restaurant.com" />
                         <span asp-validation-for="Email" class="text-danger small"></span>
                     </div>
                     <div class="mb-3">
-                        <label asp-for="Password" class="form-label"></label>
+                        <label asp-for="Password" class="form-label fw-semibold"></label>
                         <input asp-for="Password" class="form-control" placeholder="••••••" />
                         <span asp-validation-for="Password" class="text-danger small"></span>
                     </div>
@@ -26,10 +29,10 @@
                         <input asp-for="RememberMe" class="form-check-input" />
                         <label asp-for="RememberMe" class="form-check-label">Remember Me</label>
                     </div>
-                    <button type="submit" class="btn btn-dark w-100">Sign In</button>
+                    <button type="submit" class="btn btn-warm w-100 py-2">Sign In</button>
                 </form>
                 <div class="text-center mt-3">
-                    <a asp-action="Register" class="text-decoration-none small">Create a new account</a>
+                    <a asp-action="Register" class="text-decoration-none small fw-semibold" style="color: #ea580c;">Create a new account</a>
                 </div>
             </div>
         </div>

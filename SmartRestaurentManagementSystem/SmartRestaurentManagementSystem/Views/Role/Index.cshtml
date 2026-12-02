@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Roles";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold text-danger mb-0"><i class="bi bi-person-badge me-2"></i>Role Management</h4>
+    <a asp-action="Create" class="btn btn-warm btn-sm"><i class="bi bi-plus-lg"></i> Add Role</a>
+</div>
+<div class="card border-0 shadow-sm warm-card p-3">
+    <input type="text" id="search-input" class="form-control mb-3" placeholder="Search role by name..." />
+    <div id="role-table"></div>
+</div>
+
+@section Scripts {
+    <script>
+        const table = new Tabulator("#role-table", {
+            ajaxURL: "/Role/GetRoles",
+            layout: "fitColumns",
+            pagination: "local",
+            paginationSize: 10,
+            columns: [
+                { title: "ID", field: "id", width: 60 },
+                { title: "Role Name", field: "name" },
+                { title: "Description", field: "description" },
+                { title: "Active", field: "isActive", formatter: "tickCross", width: 80 },
+                {
+                    title: "Actions", width: 150, hozAlign: "center", formatter: function (cell) {
+                        const id = cell.getRow().getData().id;
+                        return `<a href="/Role/Edit/${id}" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+                                    <button onclick="deleteRole(${id})" class="btn btn-sm btn-outline-danger">Delete</button>`;
+                    }
+                }
+            ]
+        });
+
+        document.getElementById("search-input").addEventListener("keyup", function () {
+            table.setFilter("name", "like", this.value);
+        });
+
+        function deleteRole(id) {
+            if (confirm("Delete this role?")) {
+                fetch(`/Role/Delete/${id}`, { method: "POST" }).then(() => table.setData());
+            }
+        }
+    </script>
+}

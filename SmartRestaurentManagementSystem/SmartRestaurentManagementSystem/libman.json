@@ -1,0 +1,10 @@
+{
+  "version": "3.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "tabulator-tables@6.2.1",
+      "destination": "wwwroot/tabulator-tables/"
+    }
+  ]
+}

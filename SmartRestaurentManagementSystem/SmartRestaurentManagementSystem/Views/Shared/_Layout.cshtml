@@ -6,30 +6,34 @@
     <title>@ViewData["Title"] - Smart Restaurant</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://jsdelivr.net">
-    <link rel="stylesheet" href="https://unpkg.com">
+    <link rel="stylesheet" href="~/lib/tabulator-tables/dist/css/tabulator_bootstrap5.min.css" />
     <style>
-            body {
-                background: linear-gradient(135deg, #fff5eb 0%, #ffe4d6 100%);
-                min-height: 100vh;
-            }
-            .restaurant-navbar {
-                background: linear-gradient(90deg, #b91c1c 0%, #ea580c 100%);
-            }
-            .btn-warm {
-                background: linear-gradient(90deg, #dc2626 0%, #f97316 100%);
-                border: none;
-                color: #fff;
-                font-weight: 600;
-            }
+        body {
+            background: linear-gradient(135deg, #fff5eb 0%, #ffe4d6 100%);
+            min-height: 100vh;
+        }
+
+        .restaurant-navbar {
+            background: linear-gradient(90deg, #b91c1c 0%, #ea580c 100%);
+        }
+
+        .btn-warm {
+            background: linear-gradient(90deg, #dc2626 0%, #f97316 100%);
+            border: none;
+            color: #fff;
+            font-weight: 600;
+        }
+
             .btn-warm:hover {
                 background: linear-gradient(90deg, #991b1b 0%, #ea580c 100%);
                 color: #fff;
             }
-            .warm-card {
-                background-color: #ffffff;
-                border-top: 4px solid #ea580c;
-                border-radius: 12px;
-            }
+
+        .warm-card {
+            background-color: #ffffff;
+            border-top: 4px solid #ea580c;
+            border-radius: 12px;
+        }
     </style>
 </head>
 <body>
@@ -67,7 +71,7 @@
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com"></script>
+    <script src="~/lib/tabulator-tables/dist/js/tabulator.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

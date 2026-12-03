@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Menu Items";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold text-danger mb-0"><i class="bi bi-cup-hot me-2"></i>Restaurant Menu</h4>
+    <a asp-action="Create" class="btn btn-warm btn-sm"><i class="bi bi-plus-lg"></i> Add Menu Item</a>
+</div>
+<div class="card border-0 shadow-sm warm-card p-3">
+    <input type="text" id="search-input" class="form-control mb-3" placeholder="Search food item..." />
+    <div id="menu-table"></div>
+</div>
+
+@section Scripts {
+    <script>
+        const table = new Tabulator("#menu-table", {
+            ajaxURL: "/MenuItem/GetMenuItems",
+            layout: "fitColumns",
+            pagination: "local",
+            paginationSize: 10,
+            columns: [
+                { title: "ID", field: "id", width: 60 },
+                { title: "Food Name", field: "name" },
+                { title: "Category", field: "categoryName" },
+                { title: "Price (৳)", field: "price", width: 110 },
+                { title: "Available", field: "isAvailable", formatter: "tickCross", width: 100 },
+                {
+                    title: "Actions", width: 150, hozAlign: "center", formatter: function (cell) {
+                        const id = cell.getRow().getData().id;
+                        return `<a href="/MenuItem/Edit/${id}" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+                                    <button onclick="deleteItem(${id})" class="btn btn-sm btn-outline-danger">Delete</button>`;
+                    }
+                }
+            ]
+        });
+        document.getElementById("search-input").addEventListener("keyup", function () { table.setFilter("name", "like", this.value); });
+        function deleteItem(id) {
+            if (confirm("Delete this food item?")) fetch(`/MenuItem/Delete/${id}`, { method: "POST" }).then(() => table.setData());
+        }
+    </script>
+}

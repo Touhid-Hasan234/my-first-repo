@@ -14,4 +14,5 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, Applicati
     public DbSet<Company> Companies { get; set; }
     public DbSet<FoodCategory> FoodCategories { get; set; }
     public DbSet<MenuItem> MenuItems { get; set; }
+    public DbSet<RestaurantTable> RestaurantTables { get; set; }
 }

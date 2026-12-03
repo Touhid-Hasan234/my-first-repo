@@ -14,7 +14,10 @@ public class HomeController : Controller
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly RoleManager<ApplicationRole> _roleManager;
 
-    public HomeController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, RoleManager<ApplicationRole> roleManager)
+    public HomeController(
+        ApplicationDbContext context,
+        UserManager<ApplicationUser> userManager,
+        RoleManager<ApplicationRole> roleManager)
     {
         _context = context;
         _userManager = userManager;
@@ -23,10 +26,11 @@ public class HomeController : Controller
 
     public async Task<IActionResult> Index()
     {
-        ViewBag.TotalCompanies = await _context.Companies.CountAsync();
-        ViewBag.TotalUsers = await _userManager.Users.CountAsync();
-        ViewBag.TotalRoles = await _roleManager.Roles.CountAsync();
-        ViewBag.ActiveUsers = await _userManager.Users.CountAsync(u => u.IsActive);
+        ViewBag.CompanyCount = await _context.Companies.CountAsync();
+        ViewBag.UserCount = await _userManager.Users.CountAsync();
+        ViewBag.RoleCount = await _roleManager.Roles.CountAsync();
         return View();
     }
+
+    public IActionResult Privacy() => View();
 }

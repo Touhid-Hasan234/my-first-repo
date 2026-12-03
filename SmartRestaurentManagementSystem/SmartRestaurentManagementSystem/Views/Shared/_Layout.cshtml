@@ -3,72 +3,235 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Smart Restaurant</title>
+    <title>@ViewData["Title"] - Smart Restaurant ERP</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/tabulator-tables/css/tabulator_bootstrap5.css" />
     <style>
         body {
-            background: linear-gradient(135deg, #fff5eb 0%, #ffe4d6 100%);
+            background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 50%, #ddd6fe 100%) !important;
+            color: #1e1b4b;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
             min-height: 100vh;
         }
-
-        .restaurant-navbar {
-            background: linear-gradient(90deg, #b91c1c 0%, #ea580c 100%);
+        /* Left Sidebar - Deep Indigo Blue-Purple */
+        .sidebar {
+            width: 255px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
+            color: #e0e7ff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            border-right: 1px solid #4338ca;
         }
 
+        .sidebar-brand {
+            padding: 1.25rem 1.5rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-menu {
+            padding: 1rem 0.75rem;
+        }
+
+        .sidebar-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #a5b4fc;
+            padding: 0.75rem 0.75rem 0.35rem;
+            font-weight: 700;
+        }
+
+        .sidebar .nav-link {
+            color: #c7d2fe;
+            padding: 0.65rem 0.9rem;
+            border-radius: 8px;
+            margin-bottom: 4px;
+            font-weight: 500;
+            font-size: 0.92rem;
+            transition: all 0.2s ease;
+        }
+
+            .sidebar .nav-link:hover, .sidebar .nav-link.active {
+                background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 100%);
+                color: #ffffff;
+                box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+            }
+        /* Main Wrapper */
+        .main-content {
+            margin-left: 255px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: linear-gradient(90deg, #c7d2fe 0%, #ddd6fe 100%);
+            height: 64px;
+            padding: 0 2rem;
+            border-bottom: 1px solid #a5b4fc;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        /* Blue-Purple Buttons & Cards (No Plain White Box) */
         .btn-warm {
-            background: linear-gradient(90deg, #dc2626 0%, #f97316 100%);
+            background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 100%);
             border: none;
-            color: #fff;
-            font-weight: 600;
+            color: #ffffff;
+            font-weight: 500;
+            padding: 0.45rem 1.1rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(79, 70, 229, 0.3);
         }
 
             .btn-warm:hover {
-                background: linear-gradient(90deg, #991b1b 0%, #ea580c 100%);
-                color: #fff;
+                background: linear-gradient(90deg, #4338ca 0%, #6d28d9 100%);
+                color: #ffffff;
             }
 
-        .warm-card {
-            background-color: #ffffff;
-            border-top: 4px solid #ea580c;
-            border-radius: 12px;
+        .warm-card, .card {
+            background: linear-gradient(145deg, #eef2ff 0%, #e0e7ff 50%, #ede9fe 100%) !important;
+            border: 1px solid #a5b4fc !important;
+            border-top: 4px solid #4f46e5 !important;
+            border-radius: 14px !important;
+            box-shadow: 0 6px 18px rgba(49, 46, 129, 0.1) !important;
+        }
+
+        .form-control, .form-select {
+            background-color: #f5f3ff !important;
+            border: 1px solid #a5b4fc !important;
+            color: #1e1b4b !important;
+        }
+
+            .form-control:focus, .form-select:focus {
+                background-color: #ffffff !important;
+                border-color: #4f46e5 !important;
+                box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.25) !important;
+            }
+
+        .text-danger {
+            color: #312e81 !important;
+        }
+        /* Blue-Purple Tabulator Table */
+        .tabulator {
+            border: 1px solid #a5b4fc !important;
+            border-radius: 10px !important;
+            background-color: #eef2ff !important;
+            font-size: 0.9rem;
+        }
+
+            .tabulator .tabulator-header {
+                background: linear-gradient(90deg, #c7d2fe 0%, #ddd6fe 100%) !important;
+                border-bottom: 2px solid #818cf8 !important;
+                color: #1e1b4b !important;
+                font-weight: 700 !important;
+            }
+
+                .tabulator .tabulator-header .tabulator-col {
+                    background-color: transparent !important;
+                    border-right: 1px solid #a5b4fc !important;
+                    padding: 6px 4px;
+                }
+
+        .tabulator-row {
+            background-color: #f5f3ff !important;
+            border-bottom: 1px solid #ddd6fe !important;
+        }
+
+            .tabulator-row.tabulator-row-even {
+                background-color: #eef2ff !important;
+            }
+
+            .tabulator-row:hover {
+                background-color: #ddd6fe !important;
+            }
+
+        .tabulator .tabulator-footer {
+            background-color: #c7d2fe !important;
+            border-top: 1px solid #a5b4fc !important;
+        }
+
+        .tabulator-page.active {
+            background-color: #4f46e5 !important;
+            border-color: #4f46e5 !important;
+            color: #fff !important;
+        }
+
+        @@media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                min-height: auto;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
         }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark restaurant-navbar shadow-sm">
-        <div class="container">
-            <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
-                <i class="bi bi-shop me-2 text-warning"></i>Smart Restaurant
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                @if (User.Identity != null && User.Identity.IsAuthenticated)
-                {
-                    <ul class="navbar-nav me-auto">
-                        <li class="nav-item"><a class="nav-link text-white" asp-controller="Home" asp-action="Index">Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link text-white" asp-controller="Company" asp-action="Index">Companies</a></li>
-                        <li class="nav-item"><a class="nav-link text-white" asp-controller="Role" asp-action="Index">Roles</a></li>
-                        <li class="nav-item"><a class="nav-link text-white" asp-controller="User" asp-action="Index">Users</a></li>
-                        <li class="nav-item"><a class="nav-link text-white" asp-controller="FoodCategory" asp-action="Index">Categories</a></li>
-                        <li class="nav-item"><a class="nav-link text-white" asp-controller="MenuItem" asp-action="Index">Menu Items</a></li>
-                    </ul>
-                    <div class="d-flex align-items-center text-white">
-                        <span class="me-3 small">@User.Identity.Name</span>
-                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                            <button type="submit" class="btn btn-light btn-sm text-danger fw-bold">Logout</button>
-                        </form>
-                    </div>
-                }
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="badge px-2 py-1" style="background-color: #6366f1;">SR</span>
+                <span>Smart Restaurant</span>
             </div>
-        </div>
-    </nav>
+            <div class="sidebar-menu">
+                <div class="sidebar-label">Overview</div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">📊 Dashboard</a>
+                </nav>
 
-    <div class="container my-4">
-        @RenderBody()
-    </div>
+                <div class="sidebar-label">Restaurant Operations</div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" asp-controller="FoodCategory" asp-action="Index">🏷️ Food Categories</a>
+                    <a class="nav-link" asp-controller="MenuItem" asp-action="Index">🍔 Menu Items</a>
+                    <a class="nav-link" asp-controller="RestaurantTable" asp-action="Index">🪑 Dining Tables</a>
+                </nav>
+
+                <div class="sidebar-label">Administration</div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" asp-controller="Company" asp-action="Index">🏢 Companies & Branches</a>
+                    <a class="nav-link" asp-controller="User" asp-action="Index">👥 Staff & Users</a>
+                    <a class="nav-link" asp-controller="Role" asp-action="Index">🛡️ Roles & Permissions</a>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <h6 class="mb-0 fw-bold" style="color: #312e81;">@ViewData["Title"]</h6>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge px-3 py-2 fw-semibold" style="background-color: #4f46e5; color: #ffffff;">👤 @User.Identity.Name</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm fw-semibold" style="border: 1px solid #4f46e5; color: #312e81;">Sign Out</button>
+                    </form>
+                </div>
+            </header>
+            <main class="p-4">
+                @RenderBody()
+            </main>
+        </div>
+    }
+    else
+    {
+        <div class="container py-5">
+            @RenderBody()
+        </div>
+    }
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

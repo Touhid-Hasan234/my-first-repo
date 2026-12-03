@@ -1,38 +1,45 @@
 ﻿@model SmartRestaurentManagementSystem.ViewModels.LoginViewModel
-@{ ViewData["Title"] = "Login"; }
+@{
+    ViewData["Title"] = "Login";
+}
 
-<div class="row justify-content-center mt-5">
-    <div class="col-md-4">
-        <div class="card shadow-lg border-0 warm-card">
-            <div class="card-body p-4">
-                <div class="text-center mb-3">
-                    <h4 class="fw-bold text-danger mb-1">Smart Restaurant</h4>
-                    <p class="text-muted small">Sign in to manage your restaurant</p>
+<div class="row justify-content-center align-items-center" style="min-height: 75vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card border-0 shadow-sm warm-card">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-3 mb-2 fw-bold" style="width: 44px; height: 44px; font-size: 1.1rem;">SR</div>
+                    <h4 class="fw-bold text-dark mb-1">Welcome Back</h4>
+                    <p class="text-muted small mb-0">Sign in to Smart Restaurant Portal</p>
                 </div>
-                <div class="alert py-2 small" style="background-color: #fff7ed; border: 1px solid #fed7aa; color: #9a3412;">
-                    <strong>Demo Admin:</strong> admin@restaurant.com<br />
-                    <strong>Password:</strong> Admin@123
+
+                <div class="alert alert-light border small py-2 mb-3 text-secondary">
+                    <div><strong>Email:</strong> admin@restaurant.com</div>
+                    <div><strong>Password:</strong> Admin@123</div>
                 </div>
+
                 <form asp-action="Login" method="post">
                     <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
                     <div class="mb-3">
-                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <label asp-for="Email" class="form-label small fw-semibold text-secondary">Email Address</label>
                         <input asp-for="Email" class="form-control" placeholder="admin@restaurant.com" />
                         <span asp-validation-for="Email" class="text-danger small"></span>
                     </div>
                     <div class="mb-3">
-                        <label asp-for="Password" class="form-label fw-semibold"></label>
-                        <input asp-for="Password" class="form-control" placeholder="••••••" />
+                        <label asp-for="Password" class="form-label small fw-semibold text-secondary">Password</label>
+                        <input asp-for="Password" class="form-control" placeholder="••••••••" />
                         <span asp-validation-for="Password" class="text-danger small"></span>
                     </div>
                     <div class="mb-3 form-check">
                         <input asp-for="RememberMe" class="form-check-input" />
-                        <label asp-for="RememberMe" class="form-check-label">Remember Me</label>
+                        <label asp-for="RememberMe" class="form-check-label small text-secondary">Keep me signed in</label>
                     </div>
                     <button type="submit" class="btn btn-warm w-100 py-2">Sign In</button>
                 </form>
-                <div class="text-center mt-3">
-                    <a asp-action="Register" class="text-decoration-none small fw-semibold" style="color: #ea580c;">Create a new account</a>
+
+                <div class="text-center mt-4 pt-3 border-top">
+                    <span class="text-muted small">Don't have an account?</span>
+                    <a asp-action="Register" class="text-primary text-decoration-none small fw-semibold ms-1">Register</a>
                 </div>
             </div>
         </div>
